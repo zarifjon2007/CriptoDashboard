@@ -44,8 +44,14 @@ export default function PriceChart({ data }: { data: MarketChartPoint[] }) {
               border: "1px solid rgba(148, 163, 184, 0.2)",
               borderRadius: "12px",
             }}
-            formatter={(value: number) => [`$${value.toLocaleString(undefined, { minimumFractionDigits: 2 })}`, "Price"]}
-            labelFormatter={(label) => label}
+            formatter={(value?: number) => {
+              if (value === undefined) return ["", "Price"];
+              return [
+                `$${value.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+                "Price",
+              ];
+            }}
+
           />
           <Area
             type="monotone"
